@@ -7,3 +7,4 @@ htmlcov
 **/__pycache__
 *.zip
 test-results
+.venv-benchmarks/

@@ -63,7 +63,7 @@ Both nodes handled requests with nearly equal distribution. This is load-balanci
 
 ## Conclusion and remaining work
 
-The system preserved the checked financial invariants in all five runs and recorded no HTTP failures. The read/transfer latency targets were met at tested loads through 50 users; at 100 users latency exceeded targets. Profile CPU, database connection pools, SQL locks and authentication overhead before attributing the slowdown to a specific bottleneck. Repeat at intermediate loads and conduct longer steady-state runs, with production rate limits tested separately. Complete real service failure/recovery tests and independently confirm the final automated test suite and coverage. These results do not establish production availability or long-term capacity.
+The system preserved the checked financial invariants in all five runs and recorded no HTTP failures. The read/transfer latency targets were met at tested loads through 50 users; at 100 users latency exceeded targets. Profile CPU, database connection pools, SQL locks and authentication overhead before attributing the slowdown to a specific bottleneck. Repeat at intermediate loads and conduct longer steady-state runs, with production rate limits tested separately. Subsequent financial fault checks and automated tests are recorded in FAULT_INJECTION_REPORT.md and evidence/test-results.txt. A post-change control benchmark remains pending. These results do not establish production availability or long-term capacity.
 
 ## Evidence handling
 
