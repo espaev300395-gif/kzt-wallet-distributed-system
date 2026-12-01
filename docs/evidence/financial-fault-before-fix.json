@@ -1,0 +1,44 @@
+﻿{
+    "timestamp":  "2026-12-01T18:19:32.3388208+05:00",
+    "environment":  "wallet-fault",
+    "passed":  false,
+    "error":  "Balance request failed",
+    "checks":  [
+                   {
+                       "test":  "FT-01 normal transfer",
+                       "passed":  true,
+                       "detail":  {
+                                      "before":  [
+                                                     100000.00,
+                                                     100000.00
+                                                 ],
+                                      "http":  201,
+                                      "after":  [
+                                                    99999.00,
+                                                    100001.00
+                                                ]
+                                  }
+                   },
+                   {
+                       "test":  "FT-08 database ledger invariants",
+                       "passed":  false,
+                       "detail":  {
+                                      "expected_transfers":  6,
+                                      "verifier_exit":  0,
+                                      "expected_entries":  12
+                                  }
+                   }
+               ],
+    "invariants":  {
+                       "run":  "d91940e6329a4678b80f473713cf10df",
+                       "wallets":  2,
+                       "posted_transfers":  1,
+                       "ledger_entries":  2,
+                       "initial_total":  "200000.00",
+                       "final_total":  "200000.00",
+                       "violations":  [
+
+                                      ],
+                       "passed":  true
+                   }
+}
