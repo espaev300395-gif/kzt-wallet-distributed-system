@@ -1,0 +1,14 @@
+﻿wallet-bench-api-1-1 0.18% 63.39MiB / 7.631GiB
+wallet-bench-api-2-1 0.24% 63.32MiB / 7.631GiB
+wallet-bench-nginx-1 0.00% 2.719MiB / 7.631GiB
+wallet-bench-postgres-1 0.84% 65.6MiB / 7.631GiB
+wallet-bench-redis-1 5.79% 4.281MiB / 7.631GiB
+rasp_final-api-2-1 0.17% 60.5MiB / 7.631GiB
+rasp_final-api-1-1 0.17% 61.17MiB / 7.631GiB
+rasp_final-nginx-1 0.00% 2.281MiB / 7.631GiB
+rasp_final-postgres-1 4.94% 23.81MiB / 7.631GiB
+rasp_final-redis-1 6.36% 4.766MiB / 7.631GiB
+local_s3_minio 0.00% 78.27MiB / 7.631GiB
+hdfs_namenode 0.19% 344.1MiB / 7.631GiB
+hdfs_datanode1 0.35% 232.9MiB / 7.631GiB
+hdfs_datanode2 0.31% 232.1MiB / 7.631GiB

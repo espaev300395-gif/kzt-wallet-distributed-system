@@ -1,0 +1,1 @@
+﻿locust 2.47.0 from C:\Users\Asus\OneDrive\Desktop\rasp_final new\.venv-benchmarks\Lib\site-packages\locust (Python 3.13.2)

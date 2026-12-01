@@ -1,0 +1,10 @@
+﻿{
+  "run": "867f9a1e9c274c038a8ccf9a851c6bf5",
+  "wallets": 20,
+  "posted_transfers": 104,
+  "ledger_entries": 208,
+  "initial_total": "2000000.00",
+  "final_total": "2000000.00",
+  "violations": [],
+  "passed": true
+}

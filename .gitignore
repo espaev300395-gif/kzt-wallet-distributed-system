@@ -6,3 +6,7 @@ __pycache__/
 htmlcov/
 *.pyc
 test-results/
+
+benchmarks/results/accounts.json
+
+benchmarks/results/**/*-nginx.log

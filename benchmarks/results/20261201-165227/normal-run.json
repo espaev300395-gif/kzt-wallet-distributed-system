@@ -1,0 +1,11 @@
+﻿{
+    "scenario":  "normal",
+    "rate_limits":  "NGINX disabled; API 1000000/min",
+    "users":  25,
+    "host":  "http://localhost:8080",
+    "invariant_exit":  0,
+    "includes_login_and_ramp":  true,
+    "load_exit":  0,
+    "duration":  "120s",
+    "spawn_rate":  5
+}
