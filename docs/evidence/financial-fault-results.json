@@ -1,0 +1,148 @@
+﻿{
+    "timestamp":  "2026-12-01T18:27:04.4197445+05:00",
+    "environment":  "wallet-fault",
+    "passed":  true,
+    "error":  null,
+    "checks":  [
+                   {
+                       "test":  "FT-01 normal transfer",
+                       "passed":  true,
+                       "detail":  {
+                                      "before":  [
+                                                     100000.00,
+                                                     100000.00
+                                                 ],
+                                      "http":  201,
+                                      "after":  [
+                                                    99999.00,
+                                                    100001.00
+                                                ]
+                                  }
+                   },
+                   {
+                       "test":  "Transfer with api-1 stopped",
+                       "passed":  true,
+                       "detail":  {
+                                      "before":  [
+                                                     99999.00,
+                                                     100001.00
+                                                 ],
+                                      "http":  201,
+                                      "after":  [
+                                                    99998.00,
+                                                    100002.00
+                                                ]
+                                  }
+                   },
+                   {
+                       "test":  "Transfer with api-2 stopped",
+                       "passed":  true,
+                       "detail":  {
+                                      "before":  [
+                                                     99998.00,
+                                                     100002.00
+                                                 ],
+                                      "http":  201,
+                                      "after":  [
+                                                    99997.00,
+                                                    100003.00
+                                                ]
+                                  }
+                   },
+                   {
+                       "test":  "Transfer with redis stopped",
+                       "passed":  true,
+                       "detail":  {
+                                      "before":  [
+                                                     99997.00,
+                                                     100003.00
+                                                 ],
+                                      "http":  201,
+                                      "after":  [
+                                                    99996.00,
+                                                    100004.00
+                                                ]
+                                  }
+                   },
+                   {
+                       "test":  "FT-05 database outage health",
+                       "passed":  true,
+                       "detail":  {
+                                      "ready":  503,
+                                      "live":  200
+                                  }
+                   },
+                   {
+                       "test":  "FT-05 rejected transfer and unchanged balances",
+                       "passed":  true,
+                       "detail":  {
+                                      "transport":  0,
+                                      "before":  [
+                                                     99996.00,
+                                                     100004.00
+                                                 ],
+                                      "http":  503,
+                                      "after":  [
+                                                    99996.00,
+                                                    100004.00
+                                                ]
+                                  }
+                   },
+                   {
+                       "test":  "FT-06 transfer after database recovery",
+                       "passed":  true,
+                       "detail":  {
+                                      "before":  [
+                                                     99996.00,
+                                                     100004.00
+                                                 ],
+                                      "http":  201,
+                                      "after":  [
+                                                    99995.00,
+                                                    100005.00
+                                                ]
+                                  }
+                   },
+                   {
+                       "test":  "FT-07 idempotent replay",
+                       "passed":  true,
+                       "detail":  {
+                                      "before":  [
+                                                     99995.00,
+                                                     100005.00
+                                                 ],
+                                      "replay_http":  201,
+                                      "after_first":  [
+                                                          99994.00,
+                                                          100006.00
+                                                      ],
+                                      "after_replay":  [
+                                                           99994.00,
+                                                           100006.00
+                                                       ],
+                                      "first_http":  201
+                                  }
+                   },
+                   {
+                       "test":  "FT-08 database ledger invariants",
+                       "passed":  true,
+                       "detail":  {
+                                      "expected_transfers":  6,
+                                      "verifier_exit":  0,
+                                      "expected_entries":  12
+                                  }
+                   }
+               ],
+    "invariants":  {
+                       "run":  "284a948da91b4d7994839281ca5e6eca",
+                       "wallets":  2,
+                       "posted_transfers":  6,
+                       "ledger_entries":  12,
+                       "initial_total":  "200000.00",
+                       "final_total":  "200000.00",
+                       "violations":  [
+
+                                      ],
+                       "passed":  true
+                   }
+}
