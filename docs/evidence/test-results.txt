@@ -1,0 +1,216 @@
+﻿ Image wallet-tests-tests Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 559B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 307B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 123B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 272.86kB 0.3s done
+#6 DONE 0.3s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 DONE 0.5s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 3.3s done
+#11 exporting manifest sha256:7d0d44ebc1534c8f7c6e68ecd6c715fdb130812323fdd774f4d5878930046774 0.0s done
+#11 exporting config sha256:54bc522055e362713bee95e0c2be11b0aaf6c6c02213b8e2690b2f138474a75c 0.0s done
+#11 exporting attestation manifest sha256:5752dcf59d899e62c58afb565a94c40e49a0ca3dbf526b09606ff04330e0a998 0.0s done
+#11 exporting manifest list sha256:47bdbd5f2e86da10046ec695fb082e98e9b6d2e3ea956d0688dc9f456903c264
+#11 exporting manifest list sha256:47bdbd5f2e86da10046ec695fb082e98e9b6d2e3ea956d0688dc9f456903c264 0.0s done
+#11 naming to docker.io/library/wallet-tests-tests:latest done
+#11 unpacking to docker.io/library/wallet-tests-tests:latest
+#11 unpacking to docker.io/library/wallet-tests-tests:latest 1.8s done
+#11 DONE 5.3s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image wallet-tests-tests Built 
+ Container wallet-tests-tests-1 Recreate 
+ Container wallet-tests-tests-1 Recreated 
+Attaching to test-db-1, tests-1
+ Container wallet-tests-test-db-1 Starting 
+ Container wallet-tests-test-db-1 Started 
+ Container wallet-tests-test-db-1 Waiting 
+test-db-1  | The files belonging to this database system will be owned by user "postgres".
+test-db-1  | This user must also own the server process.
+test-db-1  | 
+test-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+test-db-1  | The default database encoding has accordingly been set to "UTF8".
+test-db-1  | The default text search configuration will be set to "english".
+test-db-1  | 
+test-db-1  | Data page checksums are disabled.
+test-db-1  | 
+test-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+test-db-1  | creating subdirectories ... ok
+test-db-1  | selecting dynamic shared memory implementation ... posix
+test-db-1  | selecting default max_connections ... 100
+test-db-1  | selecting default shared_buffers ... 128MB
+test-db-1  | selecting default time zone ... UTC
+test-db-1  | creating configuration files ... ok
+test-db-1  | running bootstrap script ... ok
+test-db-1  | sh: locale: not found
+test-db-1  | 2026-12-01 12:47:10.043 UTC [36] WARNING:  no usable system locales were found
+test-db-1  | performing post-bootstrap initialization ... ok
+test-db-1  | initdb: warning: enabling "trust" authentication for local connections
+test-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+test-db-1  | syncing data to disk ... ok
+test-db-1  | 
+test-db-1  | 
+test-db-1  | Success. You can now start the database server using:
+test-db-1  | 
+test-db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+test-db-1  | 
+test-db-1  | waiting for server to start....2026-12-01 12:47:10.584 UTC [42] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+test-db-1  | 2026-12-01 12:47:10.588 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+test-db-1  | 2026-12-01 12:47:10.590 UTC [45] LOG:  database system was shut down at 2026-12-01 12:47:10 UTC
+test-db-1  | 2026-12-01 12:47:10.594 UTC [42] LOG:  database system is ready to accept connections
+test-db-1  |  done
+test-db-1  | server started
+test-db-1  | CREATE DATABASE
+test-db-1  | 
+test-db-1  | 
+test-db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+test-db-1  | 
+test-db-1  | waiting for server to shut down...2026-12-01 12:47:10.722 UTC [42] LOG:  received fast shutdown request
+test-db-1  | .2026-12-01 12:47:10.722 UTC [42] LOG:  aborting any active transactions
+test-db-1  | 2026-12-01 12:47:10.724 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+test-db-1  | 2026-12-01 12:47:10.725 UTC [43] LOG:  shutting down
+test-db-1  | 2026-12-01 12:47:10.725 UTC [43] LOG:  checkpoint starting: shutdown immediate
+test-db-1  | 2026-12-01 12:47:10.730 UTC [43] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.006 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE8, redo lsn=0/1949CE8
+test-db-1  | 2026-12-01 12:47:10.736 UTC [42] LOG:  database system is shut down
+test-db-1  |  done
+test-db-1  | server stopped
+test-db-1  | 
+test-db-1  | PostgreSQL init process complete; ready for start up.
+test-db-1  | 
+test-db-1  | 2026-12-01 12:47:10.840 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+test-db-1  | 2026-12-01 12:47:10.840 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+test-db-1  | 2026-12-01 12:47:10.840 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+test-db-1  | 2026-12-01 12:47:10.844 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+test-db-1  | 2026-12-01 12:47:10.846 UTC [58] LOG:  database system was shut down at 2026-12-01 12:47:10 UTC
+test-db-1  | 2026-12-01 12:47:10.850 UTC [1] LOG:  database system is ready to accept connections
+ Container wallet-tests-test-db-1 Healthy 
+ Container wallet-tests-tests-1 Starting 
+ Container wallet-tests-tests-1 Started 
+tests-1    | ============================= test session starts ==============================
+tests-1    | platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+tests-1    | cachedir: .pytest_cache
+tests-1    | rootdir: /app
+tests-1    | configfile: pytest.ini
+tests-1    | testpaths: tests
+tests-1    | plugins: anyio-4.7.0, cov-6.0.0, asyncio-0.25.0
+tests-1    | asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
+tests-1    | collecting ... collected 37 items
+tests-1    | 
+tests-1    | tests/test_api.py::test_register_login_profile PASSED                    [  2%]
+tests-1    | tests/test_api.py::test_wallet_create_list_detail_balance_history PASSED [  5%]
+tests-1    | tests/test_api.py::test_transfer_and_ledger PASSED                       [  8%]
+test-db-1  | 2026-12-01 12:47:19.242 UTC [95] ERROR:  duplicate key value violates unique constraint "uq_idempotency_user_key"
+test-db-1  | 2026-12-01 12:47:19.242 UTC [95] DETAIL:  Key (user_id, key)=(46f45b72-9914-454e-a5d6-fa44df70f1f4, transfer-1) already exists.
+test-db-1  | 2026-12-01 12:47:19.242 UTC [95] STATEMENT:  INSERT INTO idempotency_records (id, user_id, key, request_hash, response_json, status_code) VALUES ($1::UUID, $2::UUID, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::INTEGER) RETURNING idempotency_records.created_at
+test-db-1  | 2026-12-01 12:47:19.262 UTC [95] ERROR:  duplicate key value violates unique constraint "uq_idempotency_user_key"
+test-db-1  | 2026-12-01 12:47:19.262 UTC [95] DETAIL:  Key (user_id, key)=(46f45b72-9914-454e-a5d6-fa44df70f1f4, transfer-1) already exists.
+test-db-1  | 2026-12-01 12:47:19.262 UTC [95] STATEMENT:  INSERT INTO idempotency_records (id, user_id, key, request_hash, response_json, status_code) VALUES ($1::UUID, $2::UUID, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::INTEGER) RETURNING idempotency_records.created_at
+tests-1    | tests/test_api.py::test_idempotency_replay_and_conflict PASSED           [ 10%]
+tests-1    | tests/test_api.py::test_transfer_rejected[funds-409] PASSED              [ 13%]
+tests-1    | tests/test_api.py::test_transfer_rejected[same-400] PASSED               [ 16%]
+tests-1    | tests/test_api.py::test_transfer_rejected[currency-400] PASSED           [ 18%]
+tests-1    | tests/test_api.py::test_transfer_rejected[missing-404] PASSED            [ 21%]
+tests-1    | tests/test_api.py::test_transfer_rejected[foreign-404] PASSED            [ 24%]
+tests-1    | tests/test_api.py::test_transfer_rejected[frozen-423] PASSED             [ 27%]
+tests-1    | tests/test_api.py::test_transfer_rejected[no_key-400] PASSED             [ 29%]
+tests-1    | tests/test_api.py::test_transfer_rejected[zero-422] PASSED               [ 32%]
+tests-1    | tests/test_api.py::test_admin_and_audit PASSED                           [ 35%]
+tests-1    | tests/test_api.py::test_health_ready PASSED                              [ 37%]
+tests-1    | tests/test_api.py::test_transfer_rolls_back_when_ledger_write_fails PASSED [ 40%]
+tests-1    | tests/test_concurrency.py::test_concurrent_transfers_require_postgres PASSED [ 43%]
+test-db-1  | 2026-12-01 12:47:23.858 UTC [124] ERROR:  duplicate key value violates unique constraint "uq_idempotency_user_key"
+test-db-1  | 2026-12-01 12:47:23.858 UTC [124] DETAIL:  Key (user_id, key)=(ac94ef4f-4458-4b06-8e6f-b97997ae5e1d, transfer-1) already exists.
+test-db-1  | 2026-12-01 12:47:23.858 UTC [124] STATEMENT:  INSERT INTO idempotency_records (id, user_id, key, request_hash, response_json, status_code) VALUES ($1::UUID, $2::UUID, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::INTEGER) RETURNING idempotency_records.created_at
+tests-1    | tests/test_concurrency.py::test_concurrent_idempotency PASSED            [ 45%]
+tests-1    | tests/test_fault_injection.py::test_redis_degradation_is_non_fatal PASSED [ 48%]
+tests-1    | tests/test_fault_injection.py::test_redis_counter_and_expiry[1] PASSED   [ 51%]
+tests-1    | tests/test_fault_injection.py::test_redis_counter_and_expiry[2] PASSED   [ 54%]
+tests-1    | tests/test_fault_injection.py::test_redis_close_error PASSED             [ 56%]
+tests-1    | tests/test_fault_injection.py::test_rate_limit PASSED                    [ 59%]
+tests-1    | tests/test_fault_injection.py::test_database_readiness_failure PASSED    [ 62%]
+tests-1    | tests/test_routes.py::test_required_route_presence PASSED                [ 64%]
+tests-1    | tests/test_routes.py::test_transfer_requires_positive_amount_and_sender PASSED [ 67%]
+tests-1    | tests/test_security.py::test_password_hash_roundtrip PASSED              [ 70%]
+tests-1    | tests/test_security.py::test_current_user[malformed] PASSED              [ 72%]
+tests-1    | tests/test_security.py::test_current_user[expired] PASSED                [ 75%]
+tests-1    | tests/test_security.py::test_current_user[missing_sub] PASSED            [ 78%]
+tests-1    | tests/test_security.py::test_current_user[bad_uuid] PASSED               [ 81%]
+tests-1    | tests/test_security.py::test_current_user[unknown] PASSED                [ 83%]
+tests-1    | tests/test_security.py::test_current_user[inactive] PASSED               [ 86%]
+tests-1    | tests/test_security.py::test_current_user[valid] PASSED                  [ 89%]
+tests-1    | tests/test_security.py::test_roles[admin] PASSED                         [ 91%]
+tests-1    | tests/test_security.py::test_roles[user] PASSED                          [ 94%]
+tests-1    | tests/test_unit.py::test_transfer_amount_validation PASSED               [ 97%]
+tests-1    | tests/test_unit.py::test_currency_normalization PASSED                   [100%]
+tests-1    | 
+tests-1    | ---------- coverage: platform linux, python 3.12.16-final-0 ----------
+tests-1    | Name                     Stmts   Miss  Cover   Missing
+tests-1    | ------------------------------------------------------
+tests-1    | app/__init__.py              0      0   100%
+tests-1    | app/api/admin.py            33      6    82%   15-16, 27-28, 36-37
+tests-1    | app/api/auth.py             28     10    64%   14-20, 26-28
+tests-1    | app/api/ledger.py           12      1    92%   22
+tests-1    | app/api/transfers.py        22      3    86%   23-25
+tests-1    | app/api/wallets.py          49     10    80%   24-25, 30-31, 36-41
+tests-1    | app/config.py               13      0   100%
+tests-1    | app/db.py                    9      0   100%
+tests-1    | app/main.py                 55      8    85%   21-23, 34-35, 39-40, 58
+tests-1    | app/models.py               80      0   100%
+tests-1    | app/redis_client.py         16      0   100%
+tests-1    | app/schemas.py              81      0   100%
+tests-1    | app/security.py             38      0   100%
+tests-1    | app/services/ledger.py      78     51    35%   21-25, 39-84
+tests-1    | ------------------------------------------------------
+tests-1    | TOTAL                      514     89    83%
+tests-1    | Coverage HTML written to dir /app/test-results/htmlcov
+tests-1    | 
+tests-1    | Required test coverage of 80% reached. Total coverage: 82.68%
+tests-1    | 
+tests-1    | ============================== 37 passed in 9.23s ==============================
+
+[Ktests-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container wallet-tests-tests-1 Stopping 
+ Container wallet-tests-tests-1 Stopped 
+ Container wallet-tests-test-db-1 Stopping 
+test-db-1  | 2026-12-01 12:47:24.801 UTC [1] LOG:  received fast shutdown request
+test-db-1  | 2026-12-01 12:47:24.801 UTC [1] LOG:  aborting any active transactions
+test-db-1  | 2026-12-01 12:47:24.805 UTC [1] LOG:  background worker "logical replication launcher" (PID 61) exited with exit code 1
+test-db-1  | 2026-12-01 12:47:24.806 UTC [56] LOG:  shutting down
+test-db-1  | 2026-12-01 12:47:24.806 UTC [56] LOG:  checkpoint starting: shutdown immediate
+test-db-1  | 2026-12-01 12:47:24.812 UTC [56] LOG:  checkpoint complete: wrote 156 buffers (1.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.003 s, total=0.007 s; sync files=856, longest=0.001 s, average=0.001 s; distance=1013 kB, estimate=1013 kB; lsn=0/1A47428, redo lsn=0/1A47428
+test-db-1  | 2026-12-01 12:47:24.817 UTC [1] LOG:  database system is shut down
+ Container wallet-tests-test-db-1 Stopped 
+
+[Ktest-db-1 exited with code 0
