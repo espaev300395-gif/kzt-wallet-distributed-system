@@ -1,12 +1,16 @@
 # Benchmark Plan
 
-## Workload
-- 70% balance reads, 20% transfers, 10% ledger reads.
-- 10, 100 and 500 concurrent clients; 5-minute warmup and 10-minute measurement.
-- Payloads: KZT amounts from 1.00 to 100,000.00; valid JWT and unique idempotency keys.
+## Executed short-duration profiles
 
-## Measurements
-Record throughput, p50/p95/p99 latency, HTTP errors, PostgreSQL locks, transaction duration, CPU/memory, and Redis hit/degradation rates. Verify sum of debit entries equals sum of credit entries and no balance becomes negative.
+| Profile | Users | Spawn/s | Duration |
+|---|---:|---:|---:|
+| Baseline | 10 | 2 | 60s |
+| Normal | 25 | 5 | 120s |
+| High | 50 | 10 | 120s |
+| Stress | 100 | 10 | 180s |
 
-## Tools and acceptance
-Use k6 or Locust against Nginx. Target p95 under 300 ms for reads and under 500 ms for transfers at the selected course capacity; zero lost/double-applied transfers and zero invariant violations are mandatory.
+Locust uses probabilistic task weights of 70% balance, 20% transfers (KZT 1), and 10% ledger. Each user has a separate wallet pair, with 0.5–1.5 seconds between tasks. Login and ramp-up are included; no separate warmup is excluded. The benchmark environment has relaxed rate limits and is not the normal deployment.
+
+Measure RPS, failures, per-endpoint p50/p95/p99 and database invariants. Read p95 target <= 300 ms; transfer p95 target <= 500 ms; throughput goal 50 RPS; zero financial invariant violations. See BENCHMARK_REPORT.md for measured outcomes. A 500-user run, five-minute warmup and ten-minute steady-state measurement were part of the earlier plan but not performed in the supplied evidence. Peak CPU, lock waits and long-term capacity are unmeasured.
+
+Repeat a control profile after NGINX changes, preserving prior results.

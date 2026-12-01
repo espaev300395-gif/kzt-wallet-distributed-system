@@ -1,5 +1,5 @@
 # CAP and PACELC
 
-The wallet prioritizes consistency and partition tolerance (CP) for money movement. PostgreSQL transactions and row locks prevent split-brain balance decisions; when the database is unavailable, writes fail closed.
+The design favors consistency over availability for financial writes when PostgreSQL is unreachable. Both API nodes use the same authoritative database; a rejected transfer during a database outage returned HTTP 503 and left balances unchanged after recovery. Redis is not authoritative. Its unavailability may disable application rate limiting.
 
-PACELC: during a partition, choose consistency over availability. Else, choose consistency and bounded latency over maximum availability. Redis may be unavailable without changing correctness because it is not authoritative. Nginx can route reads, but financial writes always commit to the same PostgreSQL cluster.
+This is a consistency-first design, not a demonstrated partition-tolerant replicated database. PostgreSQL is a single instance; a service-stop experiment is not a network partition experiment. In PACELC terms the design favors consistent transactional updates over lower latency during normal operation, accepting row-lock and commit overhead. No formal partition or replication guarantee is claimed.
