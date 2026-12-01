@@ -10,3 +10,7 @@ test-results/
 benchmarks/results/accounts.json
 
 benchmarks/results/**/*-nginx.log
+
+benchmarks/nginx.conf.bak
+docs/evidence/fault-injection-results.txt
+fault-testing-source.zip
