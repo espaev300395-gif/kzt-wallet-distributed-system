@@ -21,7 +21,7 @@ Migrations run in the dedicated `migrate` Compose service before the API nodes s
 - Admin: `GET /api/v1/admin/users`, `GET /api/v1/admin/wallets`, `GET /api/v1/admin/audit-logs`, `PATCH /api/v1/wallets/{wallet_id}/freeze`, `PATCH /api/v1/wallets/{wallet_id}/unfreeze`
 - `GET /health/live`, `GET /health/ready`, `GET /metrics`
 
-All artifacts are in English. See `docs/` for the HLD, LLD, ERD, CAP/PACELC analysis, benchmark plan, defense notes, slides outline, and AI-use disclosure.
+All artifacts are in English. See `docs/` for the HLD, LLD, ERD, CAP/PACELC analysis, benchmark plan, defense notes, slides outline.
 
 ## Local checks
 
